@@ -11,6 +11,10 @@ public class CompletedOrderRecord {
         this.completionTime = completionTime;
     }
 
+    public int getOrderId() { return orderId; }
+    public String getCustomerName() { return customerName; }
+    public long getCompletionTime() { return completionTime; }
+
     public void showRecord() {
         System.out.println("Order ID: " + orderId);
         System.out.println("Customer: " + customerName);

@@ -23,9 +23,9 @@ public class Order {
         return customerName;
     }
 
-    public long getOrderTime() {
-        return orderTime;
-    }
+    public long getOrderTime() { return orderTime; }
+    public int getTableNumber() { return tableNumber; }
+    public int getItemCount() { return itemCount; }
 
     public void printOrder() {
         System.out.println("Order ID: " + orderId);

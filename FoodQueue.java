@@ -64,4 +64,13 @@ public class FoodQueue {
             temp = temp.next;
         }
     }
+
+    public FoodRequest peek() { return front == null ? null : (FoodRequest) front.data; }
+
+    public FoodRequest[] toArray() {
+        FoodRequest[] out = new FoodRequest[count];
+        int i = 0;
+        for (Node t = front; t != null; t = t.next) out[i++] = (FoodRequest) t.data;
+        return out;
+    }
 }

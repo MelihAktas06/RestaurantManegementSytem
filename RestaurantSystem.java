@@ -53,4 +53,8 @@ public class RestaurantSystem {
         System.out.println("\nCOMPLETED ORDERS");
         completedStack.printStack();
     }
+
+    public OrderLinkedList getOrderList() { return orderList; }
+    public FoodQueue getFoodQueue() { return foodQueue; }
+    public CompletedOrderStack getCompletedStack() { return completedStack; }
 }
