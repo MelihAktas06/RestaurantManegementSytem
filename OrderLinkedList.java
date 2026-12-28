@@ -109,4 +109,10 @@ public class OrderLinkedList {
             }
         }
     }
+
+    public Order[] toArray() {
+        java.util.ArrayList<Order> out = new java.util.ArrayList<>();
+        for (Node t = head; t != null; t = t.next) out.add((Order) t.data);
+        return out.toArray(new Order[0]);
+    }
 }

@@ -13,9 +13,8 @@ public class FoodRequest {
         return orderId;
     }
 
-    public long getRequestTime() {
-        return requestTime;
-    }
+    public long getRequestTime() { return requestTime; }
+    public int getFoodRequestCount() { return foodRequestCount; }
 
     public void showRequest() {
         System.out.println("Order ID: " + orderId);

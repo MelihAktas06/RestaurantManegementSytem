@@ -50,4 +50,10 @@ public class CompletedOrderStack {
             temp = temp.next;
         }
     }
+
+    public CompletedOrderRecord[] toArray() {
+        java.util.ArrayList<CompletedOrderRecord> out = new java.util.ArrayList<>();
+        for (Node t = top; t != null; t = t.next) out.add((CompletedOrderRecord) t.data);
+        return out.toArray(new CompletedOrderRecord[0]);
+    }
 }
