@@ -1,17 +1,9 @@
 public class Node {
-
-
-
-    Order data;
+    Object data;
     Node next;
 
-
-    // Constructor
-    public Node(Order data) {
+    public Node(Object data) {
         this.data = data;
-        this.next = null;
-
+        next = null;
     }
-
-    
 }

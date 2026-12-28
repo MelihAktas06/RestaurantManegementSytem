@@ -1,30 +1,37 @@
+
 public class Order {
-
     private int orderId;
-    private MenuItem menuItem;
-    private int piece;
+    private String customerName;
+    private int tableNumber;
+    private int itemCount;
+    private long orderTime;
 
-    // Constructor
-    public Order(int orderId, MenuItem menuItem, int piece) {
+    public Order(int orderId, String customerName,
+                 int tableNumber, int itemCount, long orderTime) {
         this.orderId = orderId;
-        this.menuItem = menuItem;
-        this.piece = piece;
+        this.customerName = customerName;
+        this.tableNumber = tableNumber;
+        this.itemCount = itemCount;
+        this.orderTime = orderTime;
     }
 
-    // Getters
     public int getOrderId() {
         return orderId;
     }
 
-    public MenuItem getMenuItem() {
-        return menuItem;
+    public String getCustomerName() {
+        return customerName;
     }
 
-    public int getPiece() {
-        return piece;
+    public long getOrderTime() {
+        return orderTime;
     }
-    // Calculate the total price of the order
-    public double getTotalPrice() {
-        return menuItem.getprice() *piece;
+
+    public void printOrder() {
+        System.out.println("Order ID: " + orderId);
+        System.out.println("Customer: " + customerName);
+        System.out.println("Table: " + tableNumber);
+        System.out.println("Items: " + itemCount);
+        System.out.println("Order Time: " + orderTime);
     }
 }

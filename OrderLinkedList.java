@@ -1,99 +1,112 @@
-public class OrderLinkedList {
 
+public class OrderLinkedList {
     private Node head;
 
-    // Constructor
     public OrderLinkedList() {
-        this.head = null;
+        head = null;
     }
 
-    // Add a new order
     public void addOrder(Order order) {
-
         Node newNode = new Node(order);
 
         if (head == null) {
             head = newNode;
         } else {
-            Node current = head;
+            Node temp = head;
 
-            while (current.next != null) {
-                current = current.next;
+            while (temp.next != null) {
+                temp = temp.next;
             }
 
-            current.next = newNode;
+            temp.next = newNode;
         }
-
-        System.out.println("Order added successfully.");
     }
 
-    // Display all orders
-    public void displayOrders() {
-
+    public void removeOrder(int orderId) {
         if (head == null) {
-            System.out.println("No orders found.");
+            System.out.println("Order list is empty.");
             return;
         }
 
-        Node current = head;
-
-        while (current != null) {
-            System.out.println("Order ID: " + current.data.getOrderId());
-            System.out.println("Product: " + current.data.getMenuItem().getn
-            
-            ame());
-            System.out.println("Quantity: " + current.data.getPiece());
-            System.out.println("Total Price: " + current.data.getTotalPrice() + " TL");
-            System.out.println("------------------------");
-
-            current = current.next;
+        if (((Order) head.data).getOrderId() == orderId) {
+            head = head.next;
+            System.out.println("Order removed.");
+            return;
         }
-    }
 
-    // Search for an order
-    public Order searchOrder(int orderId) {
+        Node temp = head;
 
-        Node current = head;
+        while (temp.next != null) {
+            Order order = (Order) temp.next.data;
 
-        while (current != null) {
-
-            if (current.data.getOrderId() == orderId) {
-                return current.data;
+            if (order.getOrderId() == orderId) {
+                temp.next = temp.next.next;
+                System.out.println("Order removed.");
+                return;
             }
 
-            current = current.next;
+            temp = temp.next;
+        }
+
+        System.out.println("Order not found.");
+    }
+
+    public Order findOrder(int orderId) {
+        Node temp = head;
+
+        while (temp != null) {
+            Order order = (Order) temp.data;
+
+            if (order.getOrderId() == orderId) {
+                return order;
+            }
+
+            temp = temp.next;
         }
 
         return null;
     }
 
-    // Delete an order
-    public boolean deleteOrder(int orderId) {
+    public void printList() {
+        Node temp = head;
 
         if (head == null) {
-            return false;
+            System.out.println("Order list is empty.");
+            return;
         }
 
-        if (head.data.getOrderId() == orderId) {
-            head = head.next;
-            System.out.println("Order deleted successfully.");
-            return true;
+        while (temp != null) {
+            Order order = (Order) temp.data;
+            order.printOrder();
+            System.out.println("----------------");
+            temp = temp.next;
+        }
+    }
+
+    public void sortByWaitingTime() {
+        int count = 0;
+        Node temp = head;
+
+        while (temp != null) {
+            count++;
+            temp = temp.next;
         }
 
-        Node current = head;
+        for (int i = 0; i < count - 1; i++) {
+            Node current = head;
 
-        while (current.next != null) {
+            for (int j = 0; j < count - 1 - i; j++) {
+                Order first = (Order) current.data;
+                Order second = (Order) current.next.data;
 
-            if (current.next.data.getOrderId() == orderId) {
-                current.next = current.next.next;
-                System.out.println("Order deleted successfully.");
-                return true;
+                if (first.getOrderTime() > second.getOrderTime()) {
+                    Object value = current.data;
+                    current.data = current.next.data;
+                    current.next.data = value;
+                }
+
+                current = current.next;
             }
-
-            current = current.next;
         }
-
-        System.out.println("Order not found.");
-        return false;
     }
 }
